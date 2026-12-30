@@ -3,289 +3,148 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>المناقشة البيانية — أسئلة بنمط البكالوريا</title>
+<title>المناقشة البيانية: 30 سؤالاً بنمط البكالوريا</title>
+<meta name="claude:search" content="صفحة تدريب تفاعلية من 30 سؤالاً في المناقشة البيانية لعدد وإشارة حلول معادلة وسيطية بنمط البكالوريا الجزائرية. لكل سؤال رسم يتحرك بمنزلق الوسيط وتصحيح فوري وحل مفصل. تشبه اختبار اختيار من متعدد في الدوال الأسية واللوغاريتمية.">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'none'}};</script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'none'}}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 <style>
-:root{--main:#3a4096;--accent:#d68c0a;--teal:#008080;--band:#eceefb;--bg:#f6f4ee;--card:#fff;--ink:#1e2337;--soft:#d6d9ec;--ok:#1e7d46;--bad:#be283c;--shadow:0 6px 22px rgba(58,64,150,.12)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--main:#9aa3ff;--accent:#f0b24a;--teal:#4fd1c5;--band:#1b2040;--bg:#0e1124;--card:#171b36;--ink:#e8ebff;--soft:#2c3366;--ok:#5fd48e;--bad:#ff8b99;--shadow:0 6px 22px rgba(0,0,0,.4)}}
-:root[data-theme="dark"]{--main:#9aa3ff;--accent:#f0b24a;--teal:#4fd1c5;--band:#1b2040;--bg:#0e1124;--card:#171b36;--ink:#e8ebff;--soft:#2c3366;--ok:#5fd48e;--bad:#ff8b99;--shadow:0 6px 22px rgba(0,0,0,.4)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.9 'Amiri','Traditional Arabic',serif;background-image:radial-gradient(circle at 85% 0,var(--band),transparent 45%);padding-top:env(safe-area-inset-top,0)}
-mjx-container{direction:ltr;display:inline-block!important;margin:0 .2em!important}
-.bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 16px;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--soft)}
-.bar b{color:var(--main);margin-inline-end:auto}
-button,a.btn{font:inherit;cursor:pointer;border:1px solid var(--soft);background:var(--card);color:var(--ink);border-radius:12px;padding:3px 14px;text-decoration:none;transition:.2s}
-button:hover,a.btn:hover{border-color:var(--main);transform:translateY(-1px)}
-a.btn.dl{background:var(--accent);border-color:var(--accent);color:#1a1200;font-weight:700}
-main{max-width:860px;margin:0 auto;padding:16px 16px 70px}
-.hero{text-align:center;background:var(--card);border:1px solid var(--soft);border-radius:26px;box-shadow:var(--shadow);padding:30px 18px;margin-bottom:18px;animation:rise .7s both}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}}
-.hero h1{margin:.1em 0;font-size:2em;color:var(--main)}
-.hero h2{margin:.1em 0 .5em;font-size:1.15em;color:var(--teal)}
-.badges{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
-.badges span{border-radius:14px;padding:2px 16px;font-weight:700;color:#fff}
-.stat{display:flex;gap:10px;align-items:center;margin:4px 0 16px;position:sticky;top:52px;z-index:4}
-.prog{flex:1;height:10px;background:var(--soft);border-radius:10px;overflow:hidden}
-.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--accent));transition:width .5s}
-.q{background:var(--card);border:1px solid var(--soft);border-radius:18px;padding:14px 18px;margin-bottom:16px;box-shadow:var(--shadow);animation:rise .5s both}
-.q .n{display:inline-block;background:var(--main);color:#fff;border-radius:8px;padding:0 10px;font-weight:700;margin-inline-end:8px}
-.q .tag{float:left;font-size:.78em;background:var(--band);color:var(--main);border-radius:10px;padding:0 10px}
-.ans{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px;align-items:center}
-.ans input{font:inherit;font-size:1.05em;padding:6px 12px;border:1.6px solid var(--soft);border-radius:10px;background:var(--bg);color:var(--ink);width:190px;text-align:center;direction:ltr}
-.ans input:focus{outline:none;border-color:var(--main);box-shadow:0 0 0 3px color-mix(in srgb,var(--main) 22%,transparent)}
-.ans input.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
-.ans input.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
-.ans button{padding:6px 18px;font-weight:700;border-radius:10px}
-.sol{display:none;margin-top:10px;padding:8px 14px;border-radius:12px;background:var(--band);border-inline-start:5px solid var(--ok)}
-.q.done .sol{display:block}
-.sol b{color:var(--ok)}
-.sol .wrong{color:var(--bad);font-weight:700}
-.end{display:none;text-align:center;background:var(--card);border:2px solid var(--accent);border-radius:22px;padding:18px;margin-top:10px;font-size:1.2em}
-.foot{text-align:center;color:var(--main);margin-top:20px;font-size:.9em}
-.hint{font-size:.85em;color:var(--teal)}
-.fx{background:var(--band);border-radius:10px;padding:4px 10px;display:inline-block;margin:4px 0}
+:root{--bg:#f7f5ef;--card:#fff;--ink:#1b2033;--mut:#5a627e;--line:#dcdfee;--main:#343a9c;--teal:#007a7a;--gold:#b87400;--ok:#1e7d46;--bad:#b92338;--band:#eef0fb;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1022;--card:#161a33;--ink:#e9ecff;--mut:#a0a8cc;--line:#2b3263;--main:#a3abff;--teal:#4fd1c5;--gold:#f0b24a;--ok:#5fd48e;--bad:#ff8b99;--band:#1c2146;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1022;--card:#161a33;--ink:#e9ecff;--mut:#a0a8cc;--line:#2b3263;--main:#a3abff;--teal:#4fd1c5;--gold:#f0b24a;--ok:#5fd48e;--bad:#ff8b99;--band:#1c2146;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.85 Amiri,'Traditional Arabic',serif}
+mjx-container{direction:ltr;display:inline-block!important;margin:0 .15em!important}
+.bar{position:sticky;top:0;z-index:5;padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 8px;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar b{color:var(--main);font-size:1.05em}.bar .sp{flex:1}
+.prog{flex:1 1 140px;height:9px;background:var(--line);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .4s}
+button,a.btn{font:inherit;cursor:pointer;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:2px 14px;text-decoration:none;transition:.2s}
+button:hover,a.btn:hover{border-color:var(--main)}button:focus-visible,input:focus-visible,a.btn:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+a.btn.dl{background:var(--gold);border-color:var(--gold);color:#1a1200;font-weight:700}
+a.btn.dl:hover{filter:brightness(1.06)}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 60px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px;text-align:center}
+.hero h1{margin:0;font-size:clamp(24px,4.5vw,36px);color:var(--main)}.hero p{margin:6px 0 0;color:var(--mut)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0 6px}
+.chips button[aria-pressed="true"]{background:var(--main);color:var(--card);border-color:var(--main)}
+.q{display:grid;grid-template-columns:1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--main);border-radius:16px;padding:14px 18px;margin:16px 0}
+@media(min-width:760px){.q{grid-template-columns:1.15fr 1fr}.q .sol{grid-column:1/-1}}
+.q .n{display:inline-block;background:var(--main);color:var(--card);border-radius:8px;padding:0 10px;font-weight:700;margin-inline-end:8px}
+.q .tag{font-size:.8em;background:var(--band);color:var(--main);border-radius:10px;padding:0 10px}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ch button{min-width:44px;font-weight:700}
+.ch button.ok{background:var(--ok);border-color:var(--ok);color:#fff}.ch button.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.sol{display:none;background:var(--band);border-inline-start:5px solid var(--ok);border-radius:10px;padding:6px 14px}
+.q.done .sol{display:block}.q.done .ch button{pointer-events:none}.sol .w{color:var(--bad)}.sol .r{color:var(--ok)}
+svg.g{width:100%;max-width:400px;border:1px solid var(--line);border-radius:10px;display:block;margin:auto}
+.sl{display:flex;gap:8px;align-items:center;justify-content:center;font-size:.9em;color:var(--mut);margin-top:4px}
+.sl input{flex:1;max-width:240px;accent-color:var(--main)}
+.end{display:none;text-align:center;font-size:1.3em;background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:16px;margin-top:10px}
 </style>
 </head>
 <body>
 <div class="bar">
-  <b>📈 المناقشة البيانية — بكالوريا</b>
-  <button id="reset">إعادة</button>
-  <button id="theme" title="الوضع الليلي">🌓</button>
-  <a class="btn dl" href="discussion3.html" download="discussion3.html">⬇ discussion3</a>
+  <b>المناقشة البيانية</b>
+  <span id="sc">0 / 0</span>
+  <div class="prog"><i id="pb"></i></div>
+  <span class="sp"></span>
+  <a class="btn dl" href="discussion.pdf" download="discussion.pdf">⬇ discussion.pdf</a>
+  <button id="th" aria-label="تبديل الوضع">🌓</button>
+  <button id="rs">إعادة</button>
 </div>
 <main>
-  <section class="hero">
-    <h1>المناقشة البيانية لعدد وإشارة حلول معادلة وسيطية</h1>
-    <h2>أسئلة دقيقة بنمط البكالوريا الجزائرية — إجابة مباشرة</h2>
-    <div class="badges">
-      <span style="background:#be283c">\(f(x)=m\)</span>
-      <span style="background:#3a4096">\(f(x)=u(m)\)</span>
-      <span style="background:#008080">\(f(x)=ax+m\)</span>
-      <span style="background:#d68c0a">\(f(x)=mx+b\)</span>
-    </div>
-    <div>السنة الثالثة ثانوي — الشعب العلمية — الأستاذ بن الدين بويعقوب</div>
-  </section>
-
-  <div class="stat"><span id="score">0 / 0</span><div class="prog"><i id="bar"></i></div></div>
-  <div id="list"></div>
-  <div class="end" id="end"></div>
-  <div class="foot">اكتب الإجابة بالأرقام أو بالرموز المقبولة (مثل <code>+inf</code>، <code>1/e</code>، <code>4e-2</code>). التصحيح فوري مع الحل المفصل.</div>
+<section class="hero"><h1>المناقشة البيانية لعدد وإشارة حلول معادلة وسيطية</h1>
+<p>30 سؤالاً بنمط البكالوريا الجزائرية — حرّك المنزلق لترى المستقيم يتحرك على المنحنى</p>
+<div class="chips" id="chips"></div></section>
+<div id="list"></div><div class="end" id="end"></div>
 </main>
-
 <script>
-const r=String.raw;
-const M=s=>r`\(\displaystyle ${s}\)`;
-
-/* ---------- بنك الأسئلة بنمط البكالوريا ---------- */
-const Q = [
-  {
-    q: r`لتكن \(f\) الدالة المعرفة على \(\mathbb{R}\) بالعبارة: \(\;f(x)=x^{2}e^{-x}\)، وليكن \((C_f)\) تمثيلها البياني في معلم متعامد ومتجانس.
-    <br>عيّن <b>عدد حلول</b> المعادلة \(f(x)=0\).`,
-    tag: "عدد الحلول",
-    ans: ["1"],
-    sol: r`\(f(x)=0 \iff x^{2}e^{-x}=0\)، وبما أن \(e^{-x}>0\) لكل \(x\)، فإن \(x^{2}=0\) أي \(x=0\). إذن المعادلة تقبل حلاً وحيداً هو \(0\) (حل مضاعف). العدد: <b>1</b>.`
-  },
-  {
-    q: r`لتكن \(f\) الدالة المعرفة على \(\mathbb{R}\) بالعبارة: \(\;f(x)=x^{2}e^{-x}\).
-    <br>تبيّن أن \((C_f)\) يقبل قيمة حدية محلية صغرى \(f(0)=0\) وقيمة حدية محلية عظمى \(f(2)=4e^{-2}\).
-    <br>عيّن <b>الحدّين الفاصلين</b> لقيم الوسيط \(m\) في مناقشة المعادلة \(f(x)=m\).`,
-    tag: "حدود المناقشة",
-    ans: ["0, 4/e^2", "0;4e-2", "0,4e-2", "0,0.54", "0, 0.54"],
-    sol: r`الحدّان الفاصلان هما ترتيبا القيمتين الحديتين المحليتين: <b>0</b> و <b>\(4e^{-2}\)</b>.`
-  },
-  {
-    q: r`لتكن \(f\) الدالة المعرفة على المجال \(]0;+\infty[\) بالعبارة: \(\;f(x)=\dfrac{\ln x}{x}\)، وليكن \((C_f)\) تمثيلها البياني.
-    <br>عيّن <b>ترتيب القيمة الحدية العظمى</b> للدالة \(f\).`,
-    tag: "قيمة حدية",
-    ans: ["1/e", "e^-1"],
-    sol: r`\(f'(x)=\dfrac{1-\ln x}{x^{2}}\)، تنعدم عند \(x=e\)، فـ \(f(e)=\dfrac{1}{e}\). إذن القيمة الحدية العظمى هي <b>\(\dfrac{1}{e}\)</b>.`
-  },
-  {
-    q: r`لتكن \(f\) الدالة المعرفة على \(]0;+\infty[\) بالعبارة: \(\;f(x)=\dfrac{\ln x}{x}\).
-    <br>ناقش بيانياً حسب قيم الوسيط \(m\) عدد حلول المعادلة \(f(x)=m\).
-    <br>إذا كان \(0<m<\dfrac{1}{e}\)، فكم <b>عدد</b> الحلول؟`,
-    tag: "عدد الحلول",
-    ans: ["2"],
-    sol: r`المستقيم الأفقي \(y=m\) يقطع \((C_f)\) في نقطتين (قبل \(x=e\) وبعدها) لأن \(0<m<\dfrac1e\). العدد: <b>2</b>.`
-  },
-  {
-    q: r`لتكن \(f\) الدالة المعرفة على \(]0;+\infty[\) بالعبارة: \(\;f(x)=\dfrac{\ln x}{x}\).
-    <br>ناقش بيانياً المعادلة \(f(x)=m\).
-    <br>إذا كان \(m<0\)، فما هي <b>إشارة</b> حلول المعادلة؟ (موجب / سالب / معدوم)`,
-    tag: "إشارة الحلول",
-    ans: ["موجب", "موجبة"],
-    sol: r`مجموعة تعريف \(f\) هي \(]0;+\infty[\)، فكل حلول المعادلة موجبة، بغض النظر عن إشارة \(m\). الإشارة: <b>موجبة</b>.`
-  },
-  {
-    q: r`لتكن \(f\) الدالة المعرفة على \(\mathbb{R}\) بالعبارة: \(\;f(x)=xe^{-x}\)، وليكن \((C_f)\) تمثيلها البياني.
-    <br>عيّن <b>ترتيب القيمة الحدية العظمى</b> للدالة \(f\).`,
-    tag: "قيمة حدية",
-    ans: ["1/e", "e^-1"],
-    sol: r`\(f'(x)=(1-x)e^{-x}\)، تنعدم عند \(x=1\)، فـ \(f(1)=\dfrac{1}{e}\). القيمة الحدية العظمى: <b>\(\dfrac{1}{e}\)</b>.`
-  },
-  {
-    q: r`لتكن \(f\) الدالة المعرفة على \(\mathbb{R}\) بالعبارة: \(\;f(x)=xe^{-x}\).
-    <br>ناقش بيانياً المعادلة \(f(x)=m^{2}\).
-    <br>ما هي القيمة القصوى لـ \(|m|\) التي تُعطي حلاً مضاعفاً؟`,
-    tag: "حد فاصل",
-    ans: ["1/sqrt(e)", "e^-1/2", "1/√e", "0.606", "0.61"],
-    sol: r`الحل المضاعف يظهر عندما \(m^{2}=\dfrac1e\)، أي \(|m|=\dfrac{1}{\sqrt e}\approx0{,}606\).`
-  },
-  {
-    q: r`لتكن \(f\) الدالة المعرفة على \(\mathbb{R}\) بالعبارة: \(\;f(x)=(x+1)(1+2e^{-x})\)، وليكن \((C_f)\) تمثيلها البياني.
-    <br>يقبل \((C_f)\) مستقيماً مقارباً مائلاً \((D)\) معادلته \(y=x+1\).
-    <br>عيّن <b>ترتيب مقطع</b> \((D)\) مع حامل محور التراتيب.`,
-    tag: "مقارب مائل",
-    ans: ["1"],
-    sol: r`المستقيم \((D): y=x+1\) يقطع حامل محور التراتيب (حيث \(x=0\)) في النقطة \((0;1)\)، فالترتيب هو <b>1</b>.`
-  },
-  {
-    q: r`لتكن \(f\) الدالة المعرفة على \(\mathbb{R}\) بالعبارة: \(\;f(x)=(x+1)(1+2e^{-x})\).
-    <br>المستقيم \((T): y=x+3\) مماس لـ \((C_f)\) عند \(A(0;3)\) وموازٍ للمقارب المائل.
-    <br>عيّن <b>ترتيب مقطع</b> \((T)\) مع حامل محور التراتيب.`,
-    tag: "مماس",
-    ans: ["3"],
-    sol: r`المستقيم \((T): y=x+3\) يقطع محور التراتيب في \((0;3)\)، فالترتيب هو <b>3</b>.`
-  },
-  {
-    q: r`لتكن \(f\) الدالة المعرفة على \(\mathbb{R}\) بالعبارة: \(\;f(x)=(x+1)(1+2e^{-x})\).
-    <br>ناقش بيانياً المعادلة \(f(x)=x+m\).
-    <br>إذا كان \(1<m<3\)، فكم عدد الحلول؟`,
-    tag: "عدد الحلول",
-    ans: ["2"],
-    sol: r`المستقيمات \(y=x+m\) توازي \((D)\)؛ إذا كان \(1<m<3\) فإنها تقطع \((C_f)\) في نقطتين مختلفتي الإشارة. العدد: <b>2</b>.`
-  },
-  {
-    q: r`لتكن \(f\) الدالة المعرفة على \(]0;+\infty[\) بالعبارة: \(\;f(x)=\ln x\)، وليكن \((C_f)\) تمثيلها البياني.
-    <br>عيّن <b>معامل توجيه المماس</b> \((T)\) لـ \((C_f)\) عند النقطة \(B(1;0)\).`,
-    tag: "معامل التوجيه",
-    ans: ["1"],
-    sol: r`\(f'(x)=\dfrac1x\)، وعند \(x=1\): \(f'(1)=1\). إذن معامل التوجيه هو <b>1</b>.`
-  },
-  {
-    q: r`لتكن \(f\) الدالة المعرفة على \(]0;+\infty[\) بالعبارة: \(\;f(x)=\ln x\).
-    <br>ناقش بيانياً المعادلة \(\ln x=mx-1\) حول النقطة الثابتة \(\Omega(0;-1)\).
-    <br>إذا كان \(m>1\)، فكم عدد الحلول؟`,
-    tag: "عدد الحلول",
-    ans: ["0"],
-    sol: r`عند \(m>1\)، المستقيم \((\Delta_m): y=mx-1\) يقع "فوق" المنحنى ولا يقطعه. إذن عدد الحلول: <b>0</b>.`
-  },
-  {
-    q: r`لتكن \(f\) الدالة المعرفة على \(]0;+\infty[\) بالعبارة: \(\;f(x)=\ln x\)، وليكن \((C_f)\) تمثيلها البياني.
-    <br>عيّن <b>معادلة المستقيم المقارب العمودي</b> لـ \((C_f)\).`,
-    tag: "مقارب عمودي",
-    ans: ["x=0", "0", "محور التراتيب"],
-    sol: r`\(\lim_{x\to0^{+}}\ln x=-\infty\)، فالمستقيم \(x=0\) (أي محور التراتيب) هو مقارب عمودي لـ \((C_f)\).`
-  },
-  {
-    q: r`لتكن \(f\) الدالة المعرفة على \(\mathbb{R}\setminus\{1\}\) بالعبارة: \(\;f(x)=\dfrac{1}{x-1}\)، وليكن \((C_f)\) تمثيلها البياني.
-    <br>ناقش بيانياً المعادلة \(f(x)=m\).
-    <br>ما هي <b>القيمة الفاصلة</b> الوحيدة لقيم الوسيط \(m\)؟`,
-    tag: "قيمة فاصلة",
-    ans: ["0"],
-    sol: r`\((C_f)\) يقبل مقارباً أفقياً معادلته \(y=0\) بجوار \(\pm\infty\)، والقيمة الفاصلة الوحيدة للمناقشة هي <b>0</b>.`
-  },
-  {
-    q: r`لتكن \(f\) الدالة المعرفة على \([0;+\infty[\) بالعبارة: \(\;f(x)=\sqrt{x}\).
-    <br>عيّن <b>مجال قابلية الاشتقاق</b> للدالة \(f\) (اكتب المجال بصيغة فترات).`,
-    tag: "مجال الاشتقاق",
-    ans: ["]0,+inf[", "0,+inf", "x>0", ">0", "0<x"],
-    sol: r`\(f\) معرفة على \([0;+\infty[\) وقابلة للاشتقاق على \(]0;+\infty[\) فقط؛ عند \(0\) المشتقة لانهائية (مماس عمودي). المجال: <b>\(]0;+\infty[\)</b>.`
-  },
-  {
-    q: r`لتكن \(f\) الدالة المعرفة على \(\mathbb{R}\) بالعبارة: \(\;f(x)=x^{2}e^{-x}\).
-    <br>ما هي <b>طبيعة</b> الحل \(x=0\) للمعادلة \(f(x)=0\)؟ (اكتب: مضاعف / بسيط)`,
-    tag: "طبيعة الحل",
-    ans: ["مضاعف", "حل مضاعف", "double"],
-    sol: r`بما أن \(f(x)=x^{2}e^{-x}\)، فإن \(x=0\) جذر مزدوج (لأن الأس \(2\) زوجي): الحل <b>مضاعف</b>.`
-  }
-];
-
-/* ---------- محرك التصحيح ---------- */
-const norm=s=>s.toString().trim().toLowerCase()
-  .replace(/[−–—]/g,'-')
-  .replace(/\s+/g,'')
-  .replace(/,/g,'.')
-  .replace(/√/g,'sqrt')
-  .replace(/٬/g,'.')
-  .replace(/[;|]/g,',');
-
-function equivalent(user, accepted){
-  const u=norm(user);
-  if(!u) return false;
-  for(let a of accepted){
-    if(u===norm(a)) return true;
-    const nu=parseFloat(u.replace(',','.')), na=parseFloat(a.replace(',','.'));
-    if(!isNaN(nu)&&!isNaN(na)&&Math.abs(nu-na)<0.011) return true;
-  }
-  return false;
-}
-
-const $=s=>document.querySelector(s);
-let done=0, good=0;
-
-Q.forEach((item,i)=>{
-  const d=document.createElement('div');
-  d.className='q';
-  d.style.animationDelay=(i%8)*40+'ms';
-  d.innerHTML=`
-    <span class="n">${String(i+1).padStart(2,'0')}</span>
-    <span class="tag">${item.tag}</span>
-    <div style="margin-top:6px">${item.q}</div>
-    <div class="ans">
-      <input type="text" placeholder="اكتب الإجابة..." autocomplete="off" spellcheck="false">
-      <button class="check">تحقق</button>
-      <span class="hint">مثال: +inf, 1/e, 0</span>
-    </div>
-    <div class="sol"></div>`;
-  const inp=d.querySelector('input');
-  const btn=d.querySelector('.check');
-  const sol=d.querySelector('.sol');
-
-  function check(){
-    if(d.classList.contains('done')) return;
-    const val=inp.value;
-    if(!val.trim()) return;
-    d.classList.add('done');
-    done++;
-    if(equivalent(val, item.ans)){
-      good++;
-      inp.classList.add('ok');
-      sol.innerHTML=`<b>✔ إجابة صحيحة!</b> — ${item.sol}`;
-    } else {
-      inp.classList.add('no');
-      sol.innerHTML=`<b class="wrong">✘ إجابة خاطئة.</b> الإجابة الصحيحة: <b>${item.ans[0]}</b><br>${item.sol}`;
-    }
-    $('#score').textContent=good+' / '+done;
-    $('#bar').style.width=done/Q.length*100+'%';
-    btn.disabled=true;
-    if(done===Q.length){
-      const e=$('#end');
-      e.style.display='block';
-      const pct=Math.round(good/Q.length*100);
-      e.innerHTML=`🎯 نتيجتك النهائية: <b>${good}</b> من ${Q.length} (${pct}%)`;
-      e.scrollIntoView({behavior:'smooth'});
-    }
-  }
-  btn.onclick=check;
-  inp.addEventListener('keydown',ev=>{if(ev.key==='Enter')check()});
-  $('#list').appendChild(d);
-});
-
-/* MathJax */
-function ts(){window.MathJax&&MathJax.typesetPromise?MathJax.typesetPromise().catch(()=>{}):setTimeout(ts,150)}
-ts();
-
-/* أزرار */
-$('#reset').onclick=()=>location.reload();
-$('#theme').onclick=()=>{
-  const h=document.documentElement;
-  const dark=getComputedStyle(h).getPropertyValue('--bg').trim()==='#0e1124';
-  h.dataset.theme=dark?'light':'dark';
-};
+const R=String.raw,E=(a,b)=>Math.abs(a-b)<1e-9,e1=1/Math.E,b2=4/Math.E**2,$=s=>document.querySelector(s);
+const SG=['كل الحلول سالبة','كل الحلول موجبة','حلول مختلفة الإشارة','أحد الحلول معدوم','لا يوجد حل'];
+const PS=[R`كل الحلول في \(]0;1[\)`,R`كل الحلول أكبر من \(1\)`,R`حلان على جانبي \(1\)`,R`أحد الحلول يساوي \(1\)`,'لا يوجد حل'];
+const KD={h:'مستقيم أفقي',p:'مستقيمات متوازية',r:'مستقيمات دوّارة',g:'وسيط مركّب'};
+const LN={h:(x,m)=>m,g:(x,m)=>m,p:(x,m)=>x+m,r:(x,m)=>m*x};
+const EQ={h:'f(x)=m',p:'f(x)=x+m',r:'f(x)=mx'};
+const dm=[[m=>m<0,1,0,'حل وحيد سالب'],[m=>E(m,0),1,0,R`الحل \(x=-1\)`],[m=>m>0&&m<1,2,2,R`حلان: سالب في \(]-1;0[\) وموجب`],[m=>E(m,1),1,3,R`الحل \(x=0\)`],[m=>m>1,0,4,'المستقيم فوق المنحنى']];
+const F={
+A:{d:R`\mathbb R`,t:R`xe^{-x}`,f:x=>x*Math.exp(-x),v:[-3,5,-1.5,.8],pal:0,
+ h:{r:[-1,.6],c:R`متزايدة تماماً على \(]-\infty;1]\) ومتناقصة تماماً بعدها؛ قيمتها العظمى \(f(1)=\frac1e\)، و\(\lim_{-\infty}f=-\infty\) و\(\lim_{+\infty}f=0^{+}\).`,
+ k:[[m=>m<0,1,0,'حل وحيد سالب'],[m=>E(m,0),1,3,R`الحل \(x=0\)`],[m=>m>0&&m<e1,2,1,'حلان موجبان'],[m=>E(m,e1),1,1,R`حل مضاعف \(x=1\)`],[m=>m>e1,0,4,'المستقيم فوق القمة']]}},
+B:{d:R`\mathbb R`,t:R`x^{2}e^{-x}`,f:x=>x*x*Math.exp(-x),v:[-3,7,-.4,1.2],pal:0,
+ h:{r:[-.2,1],c:R`متناقصة تماماً على \(]-\infty;0]\) من \(+\infty\) إلى \(0\)، متزايدة تماماً على \([0;2]\)، ثم متناقصة تماماً نحو \(0^{+}\)؛ قيمة صغرى \(f(0)=0\) وعظمى \(f(2)=4e^{-2}\approx0{,}54\).`,
+ k:[[m=>m<0,0,4,'المستقيم تحت المنحنى'],[m=>E(m,0),1,3,R`الحل \(x=0\)`],[m=>m>0&&m<b2,3,2,'حل سالب وحلان موجبان'],[m=>E(m,b2),2,2,R`حل سالب والحل \(x=2\) (تماس)`],[m=>m>b2,1,0,'حل وحيد سالب']]}},
+C:{d:R`]0;+\infty[`,t:R`\dfrac{\ln x}{x}`,f:x=>Math.log(x)/x,ok:x=>x>0,v:[0,8,-2.5,.8],pal:1,
+ h:{r:[-2,.6],c:R`متزايدة تماماً على \(]0;e]\) من \(-\infty\) إلى \(\frac1e\)، ثم متناقصة تماماً نحو \(0^{+}\)، وتنعدم عند \(x=1\).`,
+ k:[[m=>m<0,1,0,R`حل وحيد في \(]0;1[\)`],[m=>E(m,0),1,3,R`الحل \(x=1\)`],[m=>m>0&&m<e1,2,1,R`حلان أكبر من \(1\) (أحدهما في \(]1;e[\))`],[m=>E(m,e1),1,1,R`حل مضاعف \(x=e\)`],[m=>m>e1,0,4,'المستقيم فوق القمة']]}},
+D:{d:R`\mathbb R`,t:R`(x+1)e^{-x}`,f:x=>(x+1)*Math.exp(-x),v:[-4,6,-2,1.6],pal:0,
+ h:{r:[-1,1.4],c:R`متزايدة تماماً على \(]-\infty;0]\) من \(-\infty\) إلى \(f(0)=1\) (و\(f(-1)=0\))، ثم متناقصة تماماً نحو \(0^{+}\).`,k:dm}},
+E:{d:R`\mathbb R`,t:R`\dfrac{x}{x^{2}+1}`,f:x=>x/(x*x+1),v:[-5,5,-.8,.8],pal:0,
+ h:{r:[-.7,.7],c:R`فردية؛ متناقصة تماماً على \(]-\infty;-1]\) إلى \(-\frac12\)، متزايدة تماماً على \([-1;1]\) إلى \(\frac12\)، ثم متناقصة تماماً نحو \(0^{+}\).`,
+ k:[[m=>m<-.5,0,4,'المستقيم تحت القيمة الصغرى'],[m=>E(m,-.5),1,0,R`الحل \(x=-1\)`],[m=>m>-.5&&m<0,2,0,'حلان سالبان'],[m=>E(m,0),1,3,R`الحل \(x=0\)`],[m=>m>0&&m<.5,2,1,'حلان موجبان'],[m=>E(m,.5),1,1,R`الحل \(x=1\)`],[m=>m>.5,0,4,'المستقيم فوق القمة']]}},
+F:{d:R`\mathbb R`,t:R`x+(x+1)e^{-x}`,f:x=>x+(x+1)*Math.exp(-x),v:[-4,6,-4,7],pal:0,
+ p:{r:[-1,2],c:R`المعادلة \(f(x)=x+m\) تكافئ \((x+1)e^{-x}=m\)؛ و\(y=x\) مقارب مائل عند \(+\infty\)، وللدالة \(x\mapsto(x+1)e^{-x}\) قيمة عظمى \(1\) عند \(0\).`,k:dm}},
+G:{d:R`\mathbb R\setminus\{1\}`,t:R`x+\dfrac{1}{x-1}`,f:x=>x+1/(x-1),ok:x=>Math.abs(x-1)>1e-9,v:[-4,6,-6,8],pal:0,
+ h:{r:[-5,6],c:R`\(f'(x)=\frac{x(x-2)}{(x-1)^{2}}\)؛ قيمة عظمى محلية \(f(0)=-1\) وصغرى محلية \(f(2)=3\)، والمستقيم \(x=1\) مقارب عمودي.`,
+ k:[[m=>m<-1,2,2,R`حلان مختلفا الإشارة (الجداء \(1+m<0\))`],[m=>E(m,-1),1,3,R`حل مضاعف \(x=0\)`],[m=>m>-1&&m<3,0,4,'المستقيم بين القيمتين الحديتين'],[m=>E(m,3),1,1,R`حل مضاعف \(x=2\)`],[m=>m>3,2,1,'حلان موجبان']]},
+ p:{r:[-3,3],c:R`\(f(x)-x=\frac{1}{x-1}\)، فالمعادلة \(f(x)=x+m\) تكافئ \(\frac1{x-1}=m\)، أي \(x=1+\frac1m\) إذا كان \(m\neq0\).`,
+ k:[[m=>E(m,0),0,4,'\\(\\frac1{x-1}\\neq0\\) دائماً'],[m=>m>0,1,1,R`الحل \(x=1+\frac1m>1\)`],[m=>m>-1&&m<0,1,0,R`الحل \(x=1+\frac1m<0\)`],[m=>E(m,-1),1,3,R`الحل \(x=0\)`],[m=>m<-1,1,1,R`الحل \(x=1+\frac1m\in]0;1[\)`]]}},
+H:{d:R`\mathbb R`,t:R`e^{x}`,f:x=>Math.exp(x),v:[-3,3,-2,8],pal:0,
+ r:{r:[-3,5],c:R`المماس المار من \(O\) هو \(y=ex\) عند \(x=1\) (لأن \(e^{x_0}=ex_0\) و\(e^{x_0}=e\)). ندوّر المستقيم حول \(O\).`,
+ k:[[m=>m<0,1,0,'حل وحيد سالب'],[m=>E(m,0),0,4,'\\(e^{x}>0\\) دائماً'],[m=>m>0&&m<Math.E,0,4,'المستقيم تحت المماس: لا تقاطع'],[m=>E(m,Math.E),1,1,R`تماس عند \(x=1\)`],[m=>m>Math.E,2,1,'حلان موجبان']]}},
+I:{d:R`]0;+\infty[`,t:R`\ln x`,f:Math.log,ok:x=>x>0,v:[0,8,-3,3],pal:1,
+ r:{r:[-1.5,.6],c:R`المماس المار من \(O\) هو \(y=\frac1e x\) عند \(x=e\)؛ والمنحنى يقطع المحور عند \(x=1\).`,
+ k:[[m=>m<0,1,0,R`حل وحيد في \(]0;1[\)`],[m=>E(m,0),1,3,R`الحل \(x=1\)`],[m=>m>0&&m<e1,2,1,R`حلان أكبر من \(1\)`],[m=>E(m,e1),1,1,R`تماس عند \(x=e\)`],[m=>m>e1,0,4,'المستقيم فوق المماس']]}},
+K:{d:R`\mathbb R`,t:R`xe^{-x}`,f:x=>x*Math.exp(-x),v:[-3,5,-1.5,.8],pal:0,
+ r:{r:[-1,3],c:R`المعادلة \(xe^{-x}=mx\) تكافئ \(x=0\) أو \(e^{-x}=m\) (أي \(x=-\ln m\) إذا كان \(m>0\)).`,
+ k:[[m=>m<=0,1,3,R`الحل \(x=0\) فقط`],[m=>m>0&&m<1,2,3,R`\(x=0\) و\(x=-\ln m>0\)`],[m=>E(m,1),1,3,R`\(x=0\) مضاعف`],[m=>m>1,2,3,R`\(x=0\) و\(x=-\ln m<0\)`]]}}};
+const L=[['A','h','0{,}2',.2,'n'],['A','h','-1',-1,'n'],['A','h',R`\frac1e`,e1,'s'],['B','h','0{,}3',.3,'s'],['B','h',R`4e^{-2}`,b2,'n'],['B','h','1',1,'s'],['C','h','-2',-2,'n'],['C','h','0{,}2',.2,'n'],['D','h','0{,}5',.5,'s'],['E','h','-0{,}3',-.3,'s'],['G','h','3',3,'n'],
+['F','p','0{,}5',.5,'s'],['F','p','1',1,'n'],['F','p','2',2,'n'],['G','p','0{,}5',.5,'s'],['G','p','-0{,}5',-.5,'s'],['G','p','0',0,'n'],
+['H','r','-2',-2,'n'],['H','r','2',2,'n'],['H','r','e',Math.E,'n'],['H','r','4',4,'n'],['I','r','0{,}2',.2,'n'],['I','r','-1',-1,'s'],['K','r','2',2,'n'],
+['A','g','0{,}5',.5,'n',R`m^{2}`,m=>m*m],['A','g','1',1,'n',R`m^{2}`,m=>m*m],['B','g','-0{,}3',-.3,'n',R`|m|`,Math.abs],['C','g','0{,}5',.5,'n',R`m^{2}`,m=>m*m],['D','g','0{,}5',.5,'s',R`1-m^{2}`,m=>1-m*m],['E','g','0{,}8',.8,'s',R`m-1`,m=>m-1]];
+const info=(q)=>{const[fn,kd,mt,mv,ask,ht,hf]=q,f=F[fn],S=f[kd==='g'?'h':kd],t=kd==='g'?hf(mv):mv,c=S.k.find(x=>x[0](t));return{f,S,t,c}};
+function draw(svg,f,kd,m){const[x0,x1,y0,y1]=f.v,W=400,H=310,X=x=>(x-x0)/(x1-x0)*W,Y=y=>H-(y-y0)/(y1-y0)*H,ok=f.ok||(()=>true);
+ let s=`<rect width="${W}" height="${H}" fill="var(--band)"/>`;
+ for(let i=Math.ceil(x0);i<=x1;i++)s+=`<path d="M${X(i)} 0V${H}" stroke="var(--line)" stroke-width="1"/>`;
+ for(let j=Math.ceil(y0);j<=y1;j++)s+=`<path d="M0 ${Y(j)}H${W}" stroke="var(--line)" stroke-width="1"/>`;
+ s+=`<path d="M0 ${Y(0)}H${W}M${X(0)} 0V${H}" stroke="var(--mut)" stroke-width="1.6"/>`;
+ let d='',pen=0,py=0;for(let i=0;i<=600;i++){const x=x0+(x1-x0)*i/600,y=f.f(x);
+  if(!ok(x)||!isFinite(y)||y>y1+3||y<y0-3||(pen&&Math.abs(y-py)>(y1-y0)*.6)){pen=0;continue}
+  d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=1;py=y}
+ s+=`<path d="${d}" fill="none" stroke="var(--main)" stroke-width="3"/>`;
+ s+=`<path d="M${X(x0)} ${Y(LN[kd](x0,m))}L${X(x1)} ${Y(LN[kd](x1,m))}" stroke="var(--gold)" stroke-width="2.6" stroke-dasharray="7 4"/>`;
+ let pg=null;for(let i=0;i<=1200;i++){const x=x0+(x1-x0)*i/1200,v=ok(x)?f.f(x)-LN[kd](x,m):NaN;
+  if(pg!==null&&isFinite(v)&&pg.v*v<0&&Math.abs(v)+Math.abs(pg.v)<(y1-y0)*3){const z=pg.x+(x-pg.x)*Math.abs(pg.v)/(Math.abs(pg.v)+Math.abs(v));s+=`<circle cx="${X(z)}" cy="${Y(LN[kd](z,m))}" r="5.5" fill="var(--bad)" stroke="var(--card)" stroke-width="1.5"/>`}
+  pg=isFinite(v)?{x,v}:null}
+ svg.innerHTML=s}
+let done=0,good=0,flt='all';
+const cards=[];
+L.forEach((q,i)=>{const[fn,kd,mt,mv,ask,ht]=q,{f,S,t,c}=info(q),eq=kd==='g'?`f(x)=${ht}`:EQ[kd],pal=ask==='s'?(f.pal?PS:SG):[0,1,2,3,4];
+ const word=ask==='n'?'<b>عدد</b>':(f.pal?'<b>موضع</b>':'<b>إشارة</b>'),tail=ask==='s'&&f.pal?R` بالنسبة إلى العدد \(1\)`:'';
+ const d=document.createElement('article');d.className='q';d.dataset.k=kd;
+ d.innerHTML=`<div><span class="n">${String(i+1).padStart(2,'0')}</span><span class="tag">${KD[kd]}</span>
+ <p>لتكن \\(f\\) الدالة المعرّفة على \\(${f.d}\\) بـ \\(f(x)=${f.t}\\)، و\\((C)\\) تمثيلها البياني في معلم متعامد ومتجانس.<br>عيّن ${word} حلول المعادلة \\(${eq}\\) في الحالة \\(m=${mt}\\)${tail}.</p>
+ <div class="ch">${pal.map((p,j)=>`<button data-j="${j}">${p}</button>`).join('')}</div></div>
+ <div><svg class="g" viewBox="0 0 400 310" role="img" aria-label="منحنى الدالة والمستقيم"></svg>
+ <div class="sl"><span>${kd==='g'?'M':'m'}</span><input type="range" min="${S.r[0]}" max="${S.r[1]}" step="0.01" value="${t}" aria-label="الوسيط"><b dir="ltr">${(+t).toFixed(2)}</b></div></div>
+ <div class="sol"></div>`;
+ const svg=d.querySelector('svg'),sl=d.querySelector('input'),lb=d.querySelector('.sl b');
+ const kk=kd==='g'?'h':kd;draw(svg,f,kk,+t);
+ sl.oninput=()=>{lb.textContent=(+sl.value).toFixed(2);draw(svg,f,kk,+sl.value)};
+ d.querySelectorAll('.ch button').forEach(b=>b.onclick=()=>{
+  const j=+b.dataset.j,right=ask==='n'?c[1]:c[2],okk=j===right;done++;if(okk)good++;d.classList.add('done');
+  b.classList.add(okk?'ok':'no');if(!okk)d.querySelectorAll('.ch button')[right].classList.add('ok');
+  d.querySelector('.sol').innerHTML=`<b class="${okk?'r':'w'}">${okk?'✔ إجابة صحيحة':'✘ إجابة خاطئة'}</b><br>${kd==='g'?`نضع \\(M=${ht}=${(+t).toFixed(2)}\\) ثم نناقش \\(f(x)=M\\). `:''}${S.c}<br><b>الاستنتاج:</b> ${c[3]}. عدد الحلول: <b>${c[1]}</b>.`;
+  $('#sc').textContent=good+' / '+done;$('#pb').style.width=done/L.length*100+'%';
+  MathJax.typesetPromise&&MathJax.typesetPromise([d]);
+  if(done===L.length){const e=$('#end');e.style.display='block';e.innerHTML=`🎯 النتيجة: <b>${good}</b> من ${L.length}`;e.scrollIntoView({behavior:'smooth'})}});
+ $('#list').appendChild(d);cards.push(d)});
+const ch=$('#chips');[['all','الكل (30)']].concat(Object.keys(KD).map(k=>[k,KD[k]+' ('+L.filter(q=>q[1]===k).length+')'])).forEach(([k,t])=>{
+ const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',k==='all');
+ b.onclick=()=>{ch.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cards.forEach(c=>c.style.display=(k==='all'||c.dataset.k===k)?'':'none')};ch.appendChild(b)});
+$('#rs').onclick=()=>location.reload();
+$('#th').onclick=()=>{const h=document.documentElement,dk=h.dataset.theme?h.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;h.dataset.theme=dk?'light':'dark'};
+addEventListener('load',()=>MathJax.typesetPromise&&MathJax.typesetPromise());
 </script>
 </body>
 </html>
